@@ -1,0 +1,28 @@
+<%- include('../partials/header', { title: project.ProjectName }) %>
+<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+  <div><a href="/dashboard" class="text-sm text-gray-500">← My projects</a><h1><%= project.ProjectName %></h1></div>
+  <% if (project.ProjectStatus === 'Pending') { %>
+    <div class="flex items-center justify-end gap-2">
+      <a href="/projects/<%= project.ProjectCode %>/edit" class="btn btn-outline">Edit</a>
+      <form method="POST" action="/projects/<%= project.ProjectCode %>/delete" onsubmit="return confirm('Delete this project?')">
+        <button class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  <% } %>
+</div>
+<% if (project.ProjectStatus === 'Pending') { %><div class="alert alert-info">Waiting for approval by your program. You can still edit or delete it.</div><% } %>
+<div class="grid items-start gap-4 md:grid-cols-[1.6fr_1fr]">
+  <div><%- include('../partials/project-details', { project }) %></div>
+  <aside>
+    <section class="card">
+      <h3>Supervisor</h3>
+      <% if (project.Supervisor) { const s = project.Supervisor; %>
+        <p><strong><%= s.SupervisorFirstName %> <%= s.SupervisorLastName %></strong></p>
+        <p><a href="mailto:<%= s.SupervisorEmail %>">✉ <%= s.SupervisorEmail %></a></p>
+        <p><a href="tel:<%= s.SupervisorPhoneNumber %>">☎ <%= s.SupervisorPhoneNumber %></a></p>
+      <% } else { %><p class="text-gray-500">Not assigned yet.</p><% } %>
+    </section>
+    <%- include('../partials/messages', { project, me: 'Student', action: '/projects/' + project.ProjectCode + '/messages' }) %>
+  </aside>
+</div>
+<%- include('../partials/footer') %>

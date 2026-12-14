@@ -1,0 +1,21 @@
+<%# me = 'Student' or 'Supervisor', action = form URL %>
+<section class="card" id="messages">
+  <h3>Messages with supervisor</h3>
+  <% if (!project.Supervisor) { %>
+    <p class="text-gray-500">Messaging opens once the program assigns a supervisor.</p>
+  <% } else { %>
+    <div class="mb-3 flex max-h-90 flex-col gap-2 overflow-y-auto">
+      <% if (!project.Messages.length) { %><p class="text-gray-500">No messages yet. Start the conversation.</p><% } %>
+      <% project.Messages.forEach(m => { const mine = m.Sender === me; %>
+        <div class="max-w-[85%] whitespace-pre-wrap rounded-xl px-3 py-2 <%= mine ? 'self-end bg-blue-100' : 'bg-gray-100' %>">
+          <div class="mb-0.5 text-xs text-gray-500"><%= mine ? 'You' : m.Sender %> · <%= m.createdAt.toLocaleString() %></div>
+          <div><%= m.Body %></div>
+        </div>
+      <% }) %>
+    </div>
+    <form method="POST" action="<%= action %>" class="flex items-end gap-2">
+      <textarea name="Body" rows="2" placeholder="Write a message..." required class="m-0"></textarea>
+      <button class="btn">Send</button>
+    </form>
+  <% } %>
+</section>

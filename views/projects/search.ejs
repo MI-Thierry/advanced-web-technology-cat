@@ -1,0 +1,47 @@
+<%- include('../partials/header', { title: 'Search projects' }) %>
+<div class="mb-5"><div><h1>Search projects done</h1><p class="text-gray-500">Check that your idea has not already been developed.</p></div></div>
+<form class="card flex flex-col gap-2 p-4 md:flex-row" id="search-form" method="GET" action="/projects">
+  <input type="search" name="q" value="<%= q %>" placeholder="Search by name, problem, solution or abstract..." autofocus class="m-0 flex-1">
+  <select name="option" class="m-0 md:w-56">
+    <option value="">All options</option>
+    <% options.forEach(o => { %><option value="<%= o.OptionCode %>" <%= option === o.OptionCode ? 'selected' : '' %>><%= o.OptionName %></option><% }) %>
+  </select>
+</form>
+<div id="results">
+<p class="text-sm text-gray-500"><%= projects.length %> project(s) found</p>
+<div class="flex flex-col gap-3">
+  <% projects.forEach(p => { %>
+    <details class="card m-0">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+        <div>
+          <h3 class="mb-1 text-lg"><%= p.ProjectName %></h3>
+          <p class="text-sm text-gray-500"><%= p.Option ? p.Option.OptionName : '' %> · by <%= p.Student ? p.Student.StudentFirstName + ' ' + p.Student.StudentLastName : '—' %></p>
+        </div>
+        <%- include('../partials/badge', { status: p.ProjectStatus }) %>
+      </summary>
+      <div class="mt-4 border-t border-gray-200">
+        <h4>Abstract</h4><p><%= p.ProjectAbstract %></p>
+        <h4>Problems</h4><p><%= p.ProjectProblems %></p>
+        <h4>Solutions</h4><p><%= p.ProjectSolutions %></p>
+      </div>
+    </details>
+  <% }) %>
+  <% if (!projects.length) { %><div class="card p-10 text-center"><p>No matching project — your idea may be new! <a href="/projects/new">Submit it</a>.</p></div><% } %>
+</div>
+</div>
+<script>
+  // Update results automatically while typing or changing the option
+  const form = document.getElementById('search-form');
+  let timer;
+  async function search() {
+    const url = '/projects?' + new URLSearchParams(new FormData(form));
+    const html = await (await fetch(url)).text();
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    document.getElementById('results').innerHTML = page.getElementById('results').innerHTML;
+    history.replaceState(null, '', url); // keep the URL in sync (refresh/back keep the search)
+  }
+  form.q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 300); });
+  form.option.addEventListener('change', search);
+  form.addEventListener('submit', (e) => { e.preventDefault(); search(); });
+</script>
+<%- include('../partials/footer') %>

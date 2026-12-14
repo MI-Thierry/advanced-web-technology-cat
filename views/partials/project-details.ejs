@@ -1,0 +1,18 @@
+<section class="card">
+  <div class="grid gap-4 border-b border-gray-200 pb-4 md:grid-cols-4">
+    <div><span class="label">Code</span>#<%= project.ProjectCode %></div>
+    <div><span class="label">Option</span><%= project.Option ? project.Option.OptionName : '—' %></div>
+    <div><span class="label">Submitted</span><%= project.createdAt.toLocaleDateString() %></div>
+    <div><span class="label">Status</span><%- include('badge', { status: project.ProjectStatus }) %></div>
+  </div>
+  <h4>Abstract</h4><p><%= project.ProjectAbstract %></p>
+  <h4>Problems</h4><p><%= project.ProjectProblems %></p>
+  <h4>Solutions</h4><p><%= project.ProjectSolutions %></p>
+  <h4>Files</h4>
+  <p>
+    <% const fileCls = 'mr-2 inline-block rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5'; %>
+    <% if (project.ProjectDissertation) { %><a class="<%= fileCls %>" href="/uploads/<%= project.ProjectDissertation %>" target="_blank">📄 Dissertation</a><% } %>
+    <% if (project.ProjectSourceCodes) { %><a class="<%= fileCls %>" href="/uploads/<%= project.ProjectSourceCodes %>">💾 Source codes</a><% } %>
+    <% if (!project.ProjectDissertation && !project.ProjectSourceCodes) { %><span class="text-gray-500">No files uploaded.</span><% } %>
+  </p>
+</section>

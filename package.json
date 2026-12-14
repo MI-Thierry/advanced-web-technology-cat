@@ -1,0 +1,27 @@
+{
+  "name": "fyp-portal",
+  "version": "1.0.0",
+  "description": "RP Musanze College - Final Year Project Portal",
+  "main": "app.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./styles/tailwind.css -o ./public/css/style.css --minify",
+    "prestart": "npm run build:css",
+    "start": "node app.js",
+    "dev": "concurrently -k -n css,app \"tailwindcss -i ./styles/tailwind.css -o ./public/css/style.css --watch\" \"node --watch app.js\""
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.6",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,11 @@
+<%- include('../partials/header', { title: 'Program login' }) %>
+<div class="card mx-auto my-6 max-w-md p-8">
+  <h2>Program office login</h2>
+  <p class="text-gray-500">Approve proposals and assign supervisors.</p>
+  <form method="POST" action="/admin/login">
+    <label>Username<input name="username" required autofocus></label>
+    <label>Password<input type="password" name="password" required></label>
+    <button class="btn mt-2 w-full">Login</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

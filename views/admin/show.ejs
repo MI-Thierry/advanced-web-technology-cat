@@ -1,0 +1,43 @@
+<%- include('../partials/header', { title: project.ProjectName }) %>
+<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+  <div><a href="/admin" class="text-sm text-gray-500">← All proposals</a><h1><%= project.ProjectName %></h1></div>
+  <form method="POST" action="/admin/projects/<%= project.ProjectCode %>/status" class="flex items-center justify-end gap-2">
+    <% if (project.ProjectStatus === 'Pending') { %>
+      <button name="status" value="Approved" class="btn">Approve</button>
+      <button name="status" value="Rejected" class="btn btn-danger">Reject</button>
+    <% } else if (project.ProjectStatus === 'Approved') { %>
+      <button name="status" value="Completed" class="btn">Mark completed</button>
+    <% } else { %>
+      <button name="status" value="Pending" class="btn btn-outline">Reset to pending</button>
+    <% } %>
+  </form>
+</div>
+<div class="grid items-start gap-4 md:grid-cols-[1.6fr_1fr]">
+  <div>
+    <%- include('../partials/project-details', { project }) %>
+    <section class="card">
+      <h3>Student</h3>
+      <% if (project.Student) { const s = project.Student; %>
+        <p><strong><%= s.StudentFirstName %> <%= s.StudentLastName %></strong> (<%= s.StudentRegNumber %>) · <%= s.StudentGender %></p>
+        <p><a href="mailto:<%= s.StudentEmail %>">✉ <%= s.StudentEmail %></a> &nbsp; <a href="tel:<%= s.StudentPhoneNumber %>">☎ <%= s.StudentPhoneNumber %></a></p>
+      <% } %>
+    </section>
+  </div>
+  <aside>
+    <section class="card">
+      <h3><%= project.Supervisor ? 'Change supervisor' : 'Assign supervisor' %></h3>
+      <% const s = project.Supervisor || {}; %>
+      <form method="POST" action="/admin/projects/<%= project.ProjectCode %>/supervisor">
+        <label>Email<input type="email" name="SupervisorEmail" value="<%= s.SupervisorEmail || '' %>" required></label>
+        <div class="grid gap-x-4 md:grid-cols-2">
+          <label>First name<input name="SupervisorFirstName" value="<%= s.SupervisorFirstName || '' %>" required></label>
+          <label>Last name<input name="SupervisorLastName" value="<%= s.SupervisorLastName || '' %>" required></label>
+        </div>
+        <label>Phone number<input name="SupervisorPhoneNumber" value="<%= s.SupervisorPhoneNumber || '' %>" required></label>
+        <button class="btn mt-2 w-full">Save supervisor</button>
+      </form>
+    </section>
+    <%- include('../partials/messages', { project, me: 'Supervisor', action: '/admin/projects/' + project.ProjectCode + '/messages' }) %>
+  </aside>
+</div>
+<%- include('../partials/footer') %>

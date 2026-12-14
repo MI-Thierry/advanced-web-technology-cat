@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: 'Register' }) %>
+<div class="card mx-auto my-6 max-w-2xl p-8">
+  <h2>Create student account</h2>
+  <form method="POST" action="/register">
+    <div class="grid gap-x-4 md:grid-cols-2">
+      <label>Registration number<input name="StudentRegNumber" value="<%= form.StudentRegNumber || '' %>" required></label>
+      <label>Gender
+        <select name="StudentGender" required>
+          <option value="">Choose...</option>
+          <% ['Male','Female'].forEach(g => { %><option <%= form.StudentGender === g ? 'selected' : '' %>><%= g %></option><% }) %>
+        </select>
+      </label>
+      <label>First name<input name="StudentFirstName" value="<%= form.StudentFirstName || '' %>" required></label>
+      <label>Last name<input name="StudentLastName" value="<%= form.StudentLastName || '' %>" required></label>
+      <label>Email<input type="email" name="StudentEmail" value="<%= form.StudentEmail || '' %>" required></label>
+      <label>Phone number<input name="StudentPhoneNumber" value="<%= form.StudentPhoneNumber || '' %>" pattern="[0-9+ ]{10,15}" required></label>
+      <label>Password<input type="password" name="Password" minlength="6" required></label>
+      <label>Confirm password<input type="password" name="ConfirmPassword" minlength="6" required></label>
+    </div>
+    <button class="btn mt-2 w-full">Create account</button>
+  </form>
+  <p class="text-center text-sm text-gray-500">Already registered? <a href="/login">Login</a></p>
+</div>
+<%- include('partials/footer') %>

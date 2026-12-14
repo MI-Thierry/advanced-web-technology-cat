@@ -1,0 +1,12 @@
+<%- include('partials/header', { title: 'Login' }) %>
+<div class="card mx-auto my-6 max-w-md p-8">
+  <h2>Student login</h2>
+  <p class="text-gray-500">Use your registration number and password.</p>
+  <form method="POST" action="/login">
+    <label>Registration number<input name="StudentRegNumber" value="<%= regNumber %>" required autofocus></label>
+    <label>Password<input type="password" name="Password" required></label>
+    <button class="btn mt-2 w-full">Login</button>
+  </form>
+  <p class="text-center text-sm text-gray-500">No account? <a href="/register">Create one</a></p>
+</div>
+<%- include('partials/footer') %>

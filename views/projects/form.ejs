@@ -1,0 +1,33 @@
+<% const editing = !!project.ProjectCode; %>
+<%- include('../partials/header', { title: editing ? 'Edit project' : 'New proposal' }) %>
+<div class="mb-5"><h1><%= editing ? 'Edit project' : 'Submit project proposal' %></h1></div>
+<form class="card" method="POST" enctype="multipart/form-data"
+      action="<%= editing ? '/projects/' + project.ProjectCode + '/edit' : '/projects' %>">
+  <div class="grid gap-x-4 md:grid-cols-2">
+    <label>Project name<input name="ProjectName" value="<%= project.ProjectName || '' %>" required></label>
+    <label>Program / Option
+      <select name="OptionCode" required>
+        <option value="">Choose...</option>
+        <% options.forEach(o => { %><option value="<%= o.OptionCode %>" <%= project.OptionCode === o.OptionCode ? 'selected' : '' %>><%= o.OptionName %></option><% }) %>
+      </select>
+    </label>
+  </div>
+  <label>Problems<textarea name="ProjectProblems" rows="3" required><%= project.ProjectProblems || '' %></textarea></label>
+  <label>Solutions<textarea name="ProjectSolutions" rows="3" required><%= project.ProjectSolutions || '' %></textarea></label>
+  <label>Abstract<textarea name="ProjectAbstract" rows="4" required><%= project.ProjectAbstract || '' %></textarea></label>
+  <div class="grid gap-x-4 md:grid-cols-2">
+    <label>Dissertation (PDF/Word, optional)
+      <input type="file" name="ProjectDissertation" accept=".pdf,.doc,.docx">
+      <% if (project.ProjectDissertation) { %><span class="text-sm font-normal text-gray-500">Current: <%= project.ProjectDissertation %></span><% } %>
+    </label>
+    <label>Source codes (ZIP/RAR, optional)
+      <input type="file" name="ProjectSourceCodes" accept=".zip,.rar,.7z">
+      <% if (project.ProjectSourceCodes) { %><span class="text-sm font-normal text-gray-500">Current: <%= project.ProjectSourceCodes %></span><% } %>
+    </label>
+  </div>
+  <div class="mt-2 flex items-center justify-end gap-2">
+    <a href="<%= editing ? '/projects/' + project.ProjectCode : '/dashboard' %>" class="btn btn-outline">Cancel</a>
+    <button class="btn"><%= editing ? 'Save changes' : 'Submit proposal' %></button>
+  </div>
+</form>
+<%- include('../partials/footer') %>

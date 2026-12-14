@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: 'My Projects' }) %>
+<div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+  <div><h1>My projects</h1><p class="text-gray-500">Welcome back, <%= student.name %> (<%= student.reg %>)</p></div>
+  <a href="/projects/new" class="btn">+ Submit proposal</a>
+</div>
+<% if (!projects.length) { %>
+  <div class="card p-10 text-center">
+    <h3>No proposal yet</h3>
+    <p class="text-gray-500">First <a href="/projects">search existing projects</a> to make sure your idea is new, then submit it.</p>
+    <a href="/projects/new" class="btn">Submit your first proposal</a>
+  </div>
+<% } else { %>
+  <div class="flex flex-col gap-3">
+    <% projects.forEach(p => { %>
+      <a class="card m-0 flex items-center justify-between gap-4 text-inherit transition hover:-translate-y-px hover:border-primary hover:no-underline" href="/projects/<%= p.ProjectCode %>">
+        <div>
+          <h3 class="mb-1 text-lg"><%= p.ProjectName %></h3>
+          <p class="text-sm text-gray-500"><%= p.Option ? p.Option.OptionName : '' %> · Submitted <%= p.createdAt.toLocaleDateString() %>
+            <% if (p.Supervisor) { %> · Supervisor: <%= p.Supervisor.SupervisorFirstName %> <%= p.Supervisor.SupervisorLastName %><% } %></p>
+        </div>
+        <%- include('partials/badge', { status: p.ProjectStatus }) %>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Welcome' }) %>
+<section class="px-4 pt-12 pb-8 text-center">
+  <h1 class="text-4xl">Final Year Project Portal</h1>
+  <p class="mx-auto mb-6 max-w-xl text-lg text-gray-500">Search projects already done, submit your proposal to your program and work directly with your supervisor.</p>
+  <div class="mb-4 flex flex-wrap justify-center gap-3">
+    <a href="/register" class="btn btn-lg">Create student account</a>
+    <a href="/login" class="btn btn-lg btn-outline">Student login</a>
+  </div>
+  <p class="text-sm text-gray-500">Program office? <a href="/admin/login">Log in here</a></p>
+</section>
+<section class="grid gap-4 md:grid-cols-3">
+  <div class="card"><h3>🔍 Search</h3><p>Check existing projects before proposing, to avoid duplicates.</p></div>
+  <div class="card"><h3>📝 Propose</h3><p>Submit, edit or delete your proposal while it is pending.</p></div>
+  <div class="card"><h3>💬 Collaborate</h3><p>Talk with your assigned supervisor until completion.</p></div>
+</section>
+<%- include('partials/footer') %>

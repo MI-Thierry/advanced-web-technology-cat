@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Proposals' }) %>
+<div class="mb-5"><h1>Project proposals</h1></div>
+<% const statCls = (active) => 'block rounded-xl border bg-white p-3.5 text-sm text-gray-500 hover:border-primary hover:no-underline [&>b]:block [&>b]:text-2xl [&>b]:text-gray-800 ' + (active ? 'border-primary' : 'border-gray-200'); %>
+<div class="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+  <a href="/admin" class="<%= statCls(!status) %>"><b><%= Object.values(counts).reduce((a, b) => a + b, 0) %></b>All</a>
+  <% Object.keys(counts).forEach(k => { %>
+    <a href="/admin?status=<%= k %>" class="<%= statCls(status === k) %>"><b><%= counts[k] %></b><%= k %></a>
+  <% }) %>
+</div>
+<div class="card overflow-x-auto p-0">
+  <table class="w-full border-collapse text-sm [&_td]:border-b [&_td]:border-gray-200 [&_td]:px-4 [&_td]:py-3 [&_th]:border-b [&_th]:border-gray-200 [&_th]:bg-gray-50 [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_th]:text-xs [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-gray-500 [&_tr:last-child_td]:border-b-0">
+    <thead><tr><th>#</th><th>Project</th><th>Student</th><th>Option</th><th>Supervisor</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      <% projects.forEach(p => { %>
+        <tr>
+          <td><%= p.ProjectCode %></td>
+          <td><strong><%= p.ProjectName %></strong></td>
+          <td><%= p.Student ? p.Student.StudentFirstName + ' ' + p.Student.StudentLastName : '—' %><br><span class="text-sm text-gray-500"><%= p.StudentRegNumber %></span></td>
+          <td><%= p.Option ? p.Option.OptionName : '—' %></td>
+          <td><%= p.Supervisor ? p.Supervisor.SupervisorFirstName + ' ' + p.Supervisor.SupervisorLastName : '—' %></td>
+          <td><%- include('../partials/badge', { status: p.ProjectStatus }) %></td>
+          <td><a href="/admin/projects/<%= p.ProjectCode %>" class="btn btn-sm btn-outline">Open</a></td>
+        </tr>
+      <% }) %>
+      <% if (!projects.length) { %><tr><td colspan="7" class="text-center text-gray-500">No projects.</td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>RP/FYP Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="flex min-h-screen flex-col">
+<header class="sticky top-0 z-10 border-b border-gray-200 bg-white">
+  <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5">
+    <a href="/" class="flex items-center gap-2.5 font-bold text-gray-800 hover:no-underline">
+      <span class="rounded-md bg-primary px-2 py-1 text-xs text-white">FYP</span> RP Musanze
+      <small class="hidden text-xs font-normal text-gray-500 md:inline">Final Year Project Portal</small>
+    </a>
+    <nav class="flex items-center gap-2.5 text-sm md:gap-4 md:text-base [&>a:not(.btn)]:text-gray-800">
+      <% if (student) { %>
+        <a href="/dashboard">My Projects</a>
+        <a href="/projects">Search</a>
+        <a href="/projects/new" class="btn btn-sm">+ New Proposal</a>
+        <span class="hidden border-l border-gray-200 pl-4 text-sm text-gray-500 md:inline"><%= student.name %></span>
+        <a href="/logout" class="text-gray-500!">Logout</a>
+      <% } else if (isAdmin) { %>
+        <a href="/admin">Proposals</a>
+        <span class="hidden border-l border-gray-200 pl-4 text-sm text-gray-500 md:inline">Program Office</span>
+        <a href="/admin/logout" class="text-gray-500!">Logout</a>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register" class="btn btn-sm">Create account</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main class="mx-auto w-full max-w-6xl flex-1 px-5 pt-7 pb-10">
+  <% if (flash) { %><div class="alert alert-<%= flash.type %>"><%= flash.text %></div><% } %>
+  <% if (typeof error !== 'undefined' && error) { %><div class="alert alert-error"><%= error %></div><% } %>
